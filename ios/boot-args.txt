@@ -1,0 +1,10 @@
+# iOS 27.2 boot-args for hotdogg (APFS root file on userdata: from the apfsroot v33 image, tools/hotdogg-mkboot.sh).
+# Verbose by default (2026-12-11): the kernel text stops at the first GUI frame now (sweetconsole_gui=1 keeps it).
+# @TIME@ becomes the build time (sweettime). 607 bytes at most, boot options included (the shim checks):
+# sb=2 here, not sweetbattery=2 (same setting, SweetBattery reads both), to stay under the limit.
+cpus=8 bingrade=0x100000c:2 sweettouch=1 sweetkeys=1 sweetusb=1 wdt=-1 sweettime=@TIME@ rd=ufsroot0
+ufsroot=userdata unentitled_ios_sim_launch=1 ignition_level=1 wdt_test=no_user_checkin ufsrw=1 rootrw=1
+launchd_unsecure_cache=1 sweetgpu=11 sb=2 sweetpmem=1 sweetwifid=1 guacwifi=wlfw sweetfb_hz=60 sweetmtl=3
+sweetcpufreq=3 sweetfbgpu=1 sweetfbatswap=1 sweetfb_hwvsync=1 sweetaudio=0 sweetmailbox=1 sweetboxroot=1
+sweetboxpart=rawdump validation_disables=0x10 sc=1 sweetfb_scale=2 tu-cb=1 thid_should_crash=0 sweetpasscode=1
+sweetabp=3 sweetpcie1dma=1 sweetapfstest=1 -v keepsyms=1 sweetquiet=0
