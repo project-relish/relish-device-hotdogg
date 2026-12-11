@@ -1,0 +1,30 @@
+apfs.kext
+corecrypto.kext
+# 2026-12-10 (Claude): the real security kexts below broke boot (Image4 chain failed -> no APFS); codeless stand-ins until the sandbox work is done properly
+# IOCryptoAcceleratorFamily.kext
+# AppleMobileFileIntegrity.kext
+# AppleMatch.kext
+# CoreAnalyticsFamily.kext
+# Image4.kext
+# AppleImage4.kext
+# CoreTrust.kext
+# Sandbox.kext
+IOPortFamily.kext
+AppleUSBCommon.kext
+IOUSBHostFamily.kext
+IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBHostMergeProperties.kext
+IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBXHCI.kext
+# AppleSynopsysUSBXHCI needs Apple's DRD glue (ATC PHY, AUSBC pipe handler, power block): the DWC3 is driven
+# through AppleUSBXHCIPCI on an emulated PCI function instead (SweetUSBPCI.kext)
+IOPCIFamily.kext
+IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBXHCIPCI.kext
+$SWEETKEXTS/SweetUSBPCI.kext
+IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBHub.kext
+IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBHostCompositeDevice.kext
+# IOUSBHostFamily.kext/Contents/PlugIns/IOUSBHostHIDDevice.kext (5b: needs IOHIDDevice from IOHIDFamily.kext)
+IOSCSIArchitectureModelFamily.kext
+IOSCSIArchitectureModelFamily.kext/Contents/PlugIns/IOSCSIBlockCommandsDevice.kext
+IOUSBMassStorageDriver.kext
+# 2026-12-09 (v44): FAT and exFAT for USB drives (mount_msdos tried kmutil load: no runtime kext loading here)
+msdosfs.kext
+exfat.kext

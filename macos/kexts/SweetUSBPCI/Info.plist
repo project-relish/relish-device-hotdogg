@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>SweetUSBPCI</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.sweet.driver.SweetUSBPCI</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>SweetUSBPCI</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.iokit.IOPCIFamily</key>
+		<string>2.9</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>15.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>15.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>15.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>15.0</string>
+		<key>com.apple.kpi.private</key>
+		<string>15.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>15.0</string>
+	</dict>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>SweetUSBPCIRoot</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.sweet.driver.SweetUSBPCI</string>
+			<key>IOClass</key>
+			<string>SweetUSBPCIRoot</string>
+			<key>IOMatchCategory</key>
+			<string>SweetUSBPCIRoot</string>
+			<key>IOProviderClass</key>
+			<string>IOResources</string>
+			<key>IOResourceMatch</key>
+			<string>IOKit</string>
+		</dict>
+		<key>SweetPCIHostBridge</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.sweet.driver.SweetUSBPCI</string>
+			<key>IOClass</key>
+			<string>SweetPCIHostBridge</string>
+			<key>IOProviderClass</key>
+			<string>SweetUSBPCIRoot</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

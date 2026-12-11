@@ -1,0 +1,58 @@
+# Checked code patches for tools/kext-prelink.py --patches (2026-12-08, 26B123 KDK kexts).
+# BUNDLE-ID or __KERNEL__  VMADDR  OLD  NEW  what
+# Sweet AMFI intentionally exposes TrustCache interface version 0 (unsupported). XNU's
+# Sweet no-interface fallback already leaves the runtime caches NULL and initializes
+# the lock; route an unsupported AMFI TrustCache version to that same fallback.
+# 2026-12-10 (Claude): now in bsd/kern/kern_trustcache.c source (kernel addresses move between builds)
+# __KERNEL__ 0xfffffff007a15c60 0x540002c9 0x17fffff0 SWEET trust_cache_runtime_init: version<2 uses unavailable fallback
+# The boot panic put PC at this helper's first dereference with x0=0, through Image4 startup -> nonce-magazine read.
+# The helper already maps a missing requested property to status 2; route a null IORegistryEntry to that same exit.
+com.apple.security.AppleImage4  0x1f3f0  0xf9400010  0xb40003a0  darwin_read_iokit_node: null IORegistryEntry returns status 2
+# KDK 26B123's IORegistryEntry vtable slot +0x2d8 does not match SWEET's XNU 12377 vtable.
+# The next boot faulted on its bogus indirect target. Call the ABI-compatible native getProperty(const char*) directly.
+# The kernel target is within the AArch64 BL range; the direct branch remains valid under a common KASLR slide.
+com.apple.security.AppleImage4  0x1f408  0xf9400208  0xd503201f  darwin_read_iokit_node: NOP vtable load
+com.apple.security.AppleImage4  0x1f40c  0xf2e6f4b0  0xd503201f  darwin_read_iokit_node: NOP vtable discriminator
+com.apple.security.AppleImage4  0x1f410  0xd63f0100  0x97c26961  darwin_read_iokit_node: BL native IORegistryEntry::getProperty(const char*)
+# Image4::_image4Start registers libImage4_V2, a kernel-side v2 interface slot absent from XNU 12377.
+# This kernel uses the legacy img4if slot; AppleImage4 registers that through img4_interface_register.
+# Skip only the newer optional registration call; the Image4 kext's legacy consumer path remains active.
+com.apple.security.Image4  0xc05c  0x94004495  0xd503201f  _image4Start: skip unavailable kernel Image4 v2 interface registration
+# apfs_mount_livefs: with MNT_ROOTFS set, "tbnz w8, #0 (MNT_RDONLY), ok" else log "%s:%d: %s can't mount root filesystem
+# writeable" and fail. SWEET's root is one volume with /private/var on it (no data volume): mount it read-write
+# directly (boot-arg rootrw=1), "b ok". Same instruction and patch as the iOS 24B119 kext (tools/apfs-prelink.py).
+com.apple.filesystems.apfs  0x15b184  0x37000148  0x1400000a  apfs_mount_livefs: allow a read-write root
+com.apple.kec.corecrypto    0x76e0c   0xb90057ff  0x52800080  corecrypto_kext_start: fips_mode default 0 -> 4 (skip FIPS POST; HMAC cannot match lowered code)
+# AppleUSBXHCIPort::suspend() (0x4125c): v32/v33 the root port was put in U3 0.3 ms after the dock's new IOUSBHostDevice
+# joined power management, before its first GET_DESCRIPTOR, and resume() was never called again (Apple's port power
+# follows a device power request that never comes here): the request sat on a suspended link for 5 s and enumeration
+# failed. The xHCI request path rings doorbells regardless of the port's power state, so keep the link in U0: suspend()
+# returns kIOReturnSuccess without writing PLS=U3 (AppleUSB20XHCIPort::suspend logs, calls this, sleeps 10 ms).
+com.apple.driver.usb.AppleUSBXHCI  0x41260  0xd503237f  0x52800000  AppleUSBXHCIPort::suspend: mov w0, #0 (no U3)
+com.apple.driver.usb.AppleUSBXHCI  0x41264  0xd101c3ff  0xd65f03c0  AppleUSBXHCIPort::suspend: ret
+# Interrupter target 0 for every transfer TRB. AppleUSBXHCIRequest::prepare (and AppleUSBXHCISparseRequest::prepare)
+# put a fixed Interrupter Target 1 (TRB status bits 31:22 = 0x400000) in transfer TRBs; AppleUSBXHCIPCI sets up 3
+# interrupters. The DWC3 has one interrupt line, raised for interrupter 0 only: v34's transfer events sat on
+# interrupter 1 (IMAN.IP 1, EHB 1) until Apple's ~650 ms timeout poll found them, so every control request took
+# ~650 ms and the dock's hub ports timed out addressing the SSD. Target 0 sends them to the primary event ring.
+com.apple.driver.usb.AppleUSBXHCI  0xf880   0x320a0108  0x2a0803e8  AppleUSBXHCIRequest::prepare: orr w8,w8,0x400000 -> mov w8,w8
+com.apple.driver.usb.AppleUSBXHCI  0xf888   0x52a00809  0x52800009  AppleUSBXHCIRequest::prepare: mov w9,0x400000 -> 0
+com.apple.driver.usb.AppleUSBXHCI  0xfb50   0x52a00808  0x52800008  AppleUSBXHCIRequest::prepare: mov w8,0x400000 -> 0
+com.apple.driver.usb.AppleUSBXHCI  0xfc6c   0x52a00808  0x52800008  AppleUSBXHCIRequest::prepare: mov w8,0x400000 -> 0
+com.apple.driver.usb.AppleUSBXHCI  0xfd28   0x52a0080a  0x5280000a  AppleUSBXHCIRequest::prepare: mov w10,0x400000 -> 0
+com.apple.driver.usb.AppleUSBXHCI  0x57038  0x52a0080b  0x5280000b  AppleUSBXHCISparseRequest::prepare: mov w11,0x400000 -> 0
+# No USB 3 root port (v40). AppleUSBXHCI::createPorts makes one port per Supported Protocol capability entry; the
+# DWC3's USB 3 port (2) can never link (the QMP SS PHY is not brought up) and, without a PIPE clock, the first write
+# to its PORTSC wedged every later port register write (v29/v30). v31-v39 clocked the PIPE domain from UTMI instead
+# (QSCRATCH GENERAL_CFG), but full-size HS packets then ended in babble + EOF2 port disables (v36-v39): suspected
+# frame timing in that domain. The instructions at 0x22250 run only for a major-revision-3 entry (USB 3.1 speed ID
+# fix-up): zero that entry's Compatible Port Count ([sp+0x6c], read at 0x2228c) and skip to the common path, so port
+# 2 is never created or touched; the USB 2 entry (port 1) is unchanged.
+com.apple.driver.usb.AppleUSBXHCI  0x22250  0x120c0ec9  0xb9006fff  AppleUSBXHCI::createPorts: str wzr, [sp, 0x6c] (USB 3 entry: no ports)
+com.apple.driver.usb.AppleUSBXHCI  0x22254  0x350001a9  0x1400000d  AppleUSBXHCI::createPorts: b 0x22288
+# AppleUSB20HubPort::suspend() (0x8be4, AppleUSBHub): v42 behind the dock's hub every new device's port was suspended
+# (AppleUSB20HubPort::suspend, kPowerStateOn -> kPowerStateSleep) while it was still enumerating, then "enumeration
+# failed" / "persistent enumeration failures" -- the root port's own bug (AppleUSBXHCIPort::suspend above), one level
+# down. Same fix: return kIOReturnSuccess without sending SET_FEATURE(PORT_SUSPEND) to the hub.
+com.apple.driver.usb.AppleUSBHub  0x8be8  0xd503237f  0x52800000  AppleUSB20HubPort::suspend: mov w0, #0 (no suspend)
+com.apple.driver.usb.AppleUSBHub  0x8bec  0xd10183ff  0xd65f03c0  AppleUSB20HubPort::suspend: ret
