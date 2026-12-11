@@ -8,7 +8,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="${1:?usage: build.sh OUTDIR}"
 W="$(cd "$HERE/../../../../.." && pwd)"                 # ~/Documents/Codex/2026-11-06/ok/work
 X="${XNU:-$W/ios-sweet-latest/work/xnu-12377}"
-H="$X/BUILD/obj-macos27-sweet/EXPORT_HDRS"
+H="${XNU_EXPORT_HDRS:-$X/BUILD/obj-macos27-sweet/EXPORT_HDRS}"   # Relish build.sh sets both
 [ -d "$H" ] || { echo "no $H (build the macOS kernel first)" >&2; exit 1; }
 RES="$(xcrun --sdk macosx clang -print-resource-dir)/include"
 CXX="xcrun --sdk macosx clang++"

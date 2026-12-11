@@ -1,0 +1,7 @@
+# macOS boot-args for hotdogg (from tools/hotdogg-macos-boot.sh, vkeychain-sentinel1). One or more per line; # = comment.
+# @TIME@ becomes the build time (sweettime). No console/debug arguments here: build.sh -console adds them.
+cpus=8 bingrade=0x100000c:2 sweettouch=1 sweetkeys=1 sweetusb=2 wdt=-1 sweettime=@TIME@ rd=ufsroot0
+ufsroot=userdata ufsrw=1 rootrw=1 launchd_unsecure_cache=1 sweetgpu=11 sweetbattery=2 sweetpmem=1 sweetwifid=1 guacwifi=wlfw
+sweetfb_hz=60 sweetmtl=3 sweetcpufreq=3 sweetfbgpu=1 sweetfbatswap=1 sweetfb_hwvsync=1 sweetaudio=0 sweetmailbox=1
+sweetboxroot=1 sweetboxpart=rawdump validation_disables=0x10 sc=1 sweetfb_scale=2 thid_should_crash=0 sweetabp=3
+sweetpcie1dma=1 sweetapfstest=1 sweetfb_dp=1
