@@ -4,13 +4,14 @@ How to get a HD1925 to the iOS home screen with Wi-Fi, sound and the GPU, as on 
 2026-11-29. This is a hobby port for experimenting on your own device: read the whole page first, and keep
 your EDL backup somewhere safe, because it is the only way back.
 
-## What works (2026-11-29, on the maintainer's HD1925)
+## What works (2026-12-24, on the maintainer's HD1925)
 
 | Works | Not yet |
 |---|---|
 | Boot to the lock and home screen (Setup skipped), touch, display, brightness | Cellular (the SDX55 loads its first stage, then drops off PCIe) |
 | Wi-Fi: scan, join from Settings, DHCP; SSH over Wi-Fi | Android from the boot menu (ends in QUALCOMM CrashDump) |
-| Metal (NativeAdrenoMetal on the Adreno 640), speaker audio, haptics, charging, Battery Health, Bluetooth, mute switch | Cameras untested; sensors (rotation) not ported |
+| Metal (NativeAdrenoMetal on the Adreno 640), speaker audio, haptics, charging, Battery Health, Bluetooth, mute switch | Cameras untested |
+| Hardware video (H.264, HEVC), rotation, compass, level, raise and tap to wake | System sleep (the screen turns off, the phone does not suspend) |
 
 iOS boots with `fastboot boot` from a computer every time: nothing replaces the phone's own boot partitions,
 and Android 12 stays on slot a.

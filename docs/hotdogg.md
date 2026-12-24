@@ -455,7 +455,16 @@ LUN0, 4 KiB sectors (`tools/gpt-split-userdata.py`, from the raw LBA 0-5 / 61409
   shim (Codex, with a stand-in strcmp) in a guacamole-tree kernel image did not boot at all: build the shim with
   aarch64-linux-gnu-gcc only.
 
-## Sensors: the SLPI (2026-11-30, in progress)
+## Sensors: the SLPI (working on iOS since 2026-12-24)
+
+Where it stands (iOS 27.2, relish66); the entries below are how it got there:
+- Working: Level, Compass, wallpaper parallax, rotation, raise to wake, tap to wake. Not tested: the gyro in games, wakes in a pocket.
+- Path: SLPI -> `slpid daemon` -> `kern.sweet_hid_motion` -> `SweetHID.cpp`'s HID services -> iOS.
+- Compass needs the property `name = compass` on its service. Raise to wake is found in slpid (`ios/adsp/raise.h`); tap to
+  wake is the kernel's Tap bit plus `scripts/ios/tapwake.sh IP`.
+- slpid starts the sensor DSP once the radio is up. Install and log: `scripts/ios/slpid-install.sh IP --log`.
+- No barometer in this phone. Not done: significant motion, step counting.
+
 
 - **Boot:** `slpid` is adspd.c built with -DSLPI: PAS id 12, region 0x91300000+0x1500000 (relocatable image linked
   at 0x97300000), SMP2P 481/430 (remote pid 3), IPC bits 26 (SMP2P) and 24 (GLINK), mx.lvl vote. It boots, opens
@@ -519,4 +528,4 @@ LUN0, 4 KiB sectors (`tools/gpt-split-userdata.py`, from the raw LBA 0-5 / 61409
 - Home-screen scrolling (SWEET FB 5 s lines): default wallpaper 37-39 fps on up12 (black), 44-46 fps on up13; photo
   wallpaper 42-58 fps on up12.
 - Sensors HID bridge: slpid writes each sample to kern.sweet_hid_motion (kind 1 accel g iOS sign, 2 gyro rad/s, 3 mag
-  uT, 4 UIDeviceOrientation from gravity); the kernel services (SweetHID.cpp) are still to be built.
+  uT, 4 UIDeviceOrientation from gravity); the kernel services (SweetHID.cpp) were built later, see Sensors.
