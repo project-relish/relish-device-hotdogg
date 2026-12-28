@@ -14,7 +14,7 @@
 #   modem/      modem.mdt + .bNN, wlanmdsp.mbn, *.jsn, bdwlan.*, 2bdwlan*.t0a (hotdogg's board file)   (modem_a)
 #   modem-all/  the whole modem_a image folder (adspd takes adsp.* from here)
 #   rmtfs/      modemst1.img modemst2.img fsg.img fsc.img                                            (LUN 5)
-#   sdx55m/     the SDX55's images (sbl1.mbn ... qdsp6sw.mbn), xbl_config.elf, efs1-3.img, mdmddr.img  (modem_a, LUN 3/5)
+#   sdx55m/     the SDX55's images (sbl1.mbn ... qdsp6sw.mbn), xbl_config.elf, efs1-3.img, mdmddr.img, oemnvbk.img  (modem_a, LUN 3/4/5)
 #   gpu/        a630_sqe.fw a640_gmu.bin a640_zap.mdt a640_zap.b00-b02                                (vendor)
 #   bt/         the Bluetooth firmware                                                                (bluetooth_a)
 #   tfa98xx.cnt
@@ -69,6 +69,7 @@ done
 need "$S/xbl_cfg.elf"; cpy "$S/xbl_cfg.elf" "$OUT/sdx55m/xbl_config.elf"
 for i in 1 2 3; do need "$D/lun5/mdm1m9kefs$i.bin"; cpy "$D/lun5/mdm1m9kefs$i.bin" "$OUT/sdx55m/efs$i.img"; done
 need "$D/lun3/mdmddr.bin"; cpy "$D/lun3/mdmddr.bin" "$OUT/sdx55m/mdmddr.img"
+need "$D/lun4/mdm1oemnvbktmp.bin"; cpy "$D/lun4/mdm1oemnvbktmp.bin" "$OUT/sdx55m/oemnvbk.img"	# OnePlus's own, Sahara image 99
 
 # gpu/: hotdogg's zap shader is signed for this phone (it differs from guacamole's)
 V=${VENDOR_FW:-}

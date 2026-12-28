@@ -8,7 +8,7 @@ your EDL backup somewhere safe, because it is the only way back.
 
 | Works | Not yet |
 |---|---|
-| Boot to the lock and home screen (Setup skipped), touch, display, brightness | Cellular (the SDX55 loads its first stage, then drops off PCIe) |
+| Boot to the lock and home screen (Setup skipped), touch, display, brightness | Cellular (the SDX55 can run its own firmware, but nothing talks to it yet) |
 | Wi-Fi: scan, join from Settings, DHCP; SSH over Wi-Fi | Android from the boot menu (ends in QUALCOMM CrashDump) |
 | Metal (NativeAdrenoMetal on the Adreno 640), speaker audio, haptics, charging, Battery Health, Bluetooth, mute switch | Cameras untested |
 | Hardware video (H.264, HEVC), rotation, compass, level, raise and tap to wake | System sleep (the screen turns off, the phone does not suspend) |
