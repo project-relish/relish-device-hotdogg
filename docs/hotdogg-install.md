@@ -101,9 +101,9 @@ fastboot getvar partition-size:macos
 ## 4. Build the root image
 
 ```
-TFA_CNT=backup/vendor-fw/tfa98xx.cnt VENDOR_FW=backup/vendor-fw tools/hotdogg-mkroot.sh
+TFA_CNT=backup/vendor-fw/tfa98xx.cnt VENDOR_FW=backup/vendor-fw bash ios/hotdogg-mkroot.sh
 ```
-It first assembles hotdogg's firmware tree from your backup (`tools/hotdogg-extras.sh`, into `backup/hotdogg-fw`):
+It first assembles hotdogg's firmware tree from your backup (`ios/hotdogg-extras.sh`, into `backup/hotdogg-fw`):
 the modem and WLAN firmware with hotdogg's board file `2bdwlan.t0a`, the SDX55's images, the modem EFS, the GPU
 firmware, Bluetooth's and the speaker file. Then `tools/mkios27root-mac.sh` builds an 80 GiB HFS+ root with
 everything this phone needs: the Metal bundle, the CoreAnimation and network settings, the boot jobs (wland,

@@ -320,7 +320,7 @@ LUN0, 4 KiB sectors (`tools/gpt-split-userdata.py`, from the raw LBA 0-5 / 61409
 - Metal works (NativeAdrenoMetal, accelerated). The Nov 19 root stopped on the logo with it: that root lacked
   `CAEnableDeepFramebuffer = false` (com.apple.backboardd.plist, .GlobalPreferences.plist), so backboardd never
   presented a frame. The 828x1792 layout (one battery percentage) needs `sweet-mgfix`'s MobileGestalt answers.
-- `tools/hotdogg-mkroot.sh` builds a complete hotdogg root from the phone's own firmware (`tools/hotdogg-extras.sh`
+- `ios/hotdogg-mkroot.sh` builds a complete hotdogg root from the phone's own firmware (`ios/hotdogg-extras.sh`
   -> backup/hotdogg-fw; `tools/mkios27root-mac.sh` with EXTRAS_FW / ROOT_NAME / IOS27_RESEARCH / USERLAND_OUT).
   Install guide for other owners: [`hotdogg-install.md`](hotdogg-install.md).
 - `MTL=0 tools/hotdogg-mkboot.sh`: no Metal device (recovery). Boot-args past 607 bytes are cut off without a warning
